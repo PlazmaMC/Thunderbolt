@@ -1,0 +1,19 @@
+--- a/plazma-api/build.gradle.kts
++++ b/plazma-api/build.gradle.kts
+@@ -3,6 +_,7 @@
+ }
+ 
+ val paperApi = setup(rootProject.layout.projectDirectory.dir("paper-api")) // Plazma - Rebrand
++setupFork(rootProject.layout.projectDirectory.dir("plazma-api"))
+ configurePaperweight(paperApi) // Plazma - Rebrand
+ 
+ java {
+@@ -73,7 +_,7 @@
+     // Plazma end - use version catalog
+ 
+     // checkstyle
+-    checkstyle(project(":plazma-checkstyle")) // Plazma - Rebrand
++    checkstyle(project(":thunderbolt-checkstyle")) // Plazma - Rebrand // Thunderbolt - Rebrand
+ }
+ 
+ val outgoingVariants = arrayOf("runtimeElements", "apiElements", "sourcesElements", "javadocElements")

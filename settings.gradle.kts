@@ -1,53 +1,49 @@
-import java.util.Locale
-
-val projectName = "Thunderbolt"
+rootProject.name = "thunderbolt"
 
 pluginManagement {
     repositories {
+        mavenLocal()
         gradlePluginPortal()
         maven("https://repo.papermc.io/repository/maven-public/")
     }
 }
 
 plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "0.4.0"
+    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-if (!file(".git").exists()) {
-    val errorText = """
-        
-        =================================[ ERROR ]=================================
-         The Thunderbolt project directory is not a properly cloned Git repository.
-         
-         In order to build Volt from source you must clone
-         the repository using Git, not download a code zip from GitHub.
-         
-         See https://github.com/PaperMC/Paper/blob/master/CONTRIBUTING.md
-         for further information on building and modifying Thunderbolt.
-        ===========================================================================
-    """.trimIndent()
-    error(errorText)
-}
+include("thunderbolt-api")
+include("thunderbolt-server")
+include("thunderbolt-checkstyle")
 
-if (file("libs").exists()) {
-    dependencyResolutionManagement {
-        versionCatalogs {
-            create("api") {
-                from(files("libs/api.versions.toml"))
-            }
-            create("server") {
-                from(files("libs/server.versions.toml"))
-            }
-            create("common") {
-                from(files("libs/common.versions.toml"))
-            }
-        }
+/*
+gradle.lifecycle.beforeProject {
+    val mcVersion = providers.gradleProperty("mcVersion").get().trim()
+    val releaseChannel = providers.gradleProperty("channel").get().trim()
+    val buildNumber = providers.environmentVariable("BUILD_NUMBER").orNull?.trim()?.toInt()
+
+    version = if (buildNumber == null) {
+        "$mcVersion.local-SNAPSHOT"
+    } else {
+        "$mcVersion.build.$buildNumber-${releaseChannel.lowercase()}"
     }
 }
+ */
 
-rootProject.name = projectName.lowercase()
-for (name in listOf("$projectName-API", "$projectName-Server", "$projectName-MojangAPI")) {
-    val projName = name.lowercase(Locale.ENGLISH)
-    include(projName)
-    findProject(":$projName")!!.projectDir = file(name)
+// <editor-fold defaultstate="collapsed" desc="fun optionalInclude(...)">
+fun optionalInclude(name: String, block: (ProjectDescriptor.() -> Unit)? = null) {
+    val settingsFile = file("$name.settings.gradle.kts")
+    if (settingsFile.exists()) {
+        apply(from = settingsFile)
+        findProject(":$name")?.let { block?.invoke(it) }
+    } else {
+        settingsFile.writeText(
+            """
+            // Uncomment to enable the '$name' project
+            // include(":$name")
+
+            """.trimIndent()
+        )
+    }
 }
+// </editor-fold>

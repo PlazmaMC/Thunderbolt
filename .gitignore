@@ -1,61 +1,28 @@
-# JVM crash related
-core.*
-hs_err_pid*
-
-# Intellij
-.idea/
-*.iml
-*.ipr
-*.iws
-out/
-
-# Eclipse
-.classpath
-.project
-.settings/
-
-# netbeans
-nbproject/
-nbactions.xml
-
-# Gradle
-!gradle-wrapper.jar
+### Gradle
 .gradle/
 build/
-*/build/
+
+# Kotlin Compiler Daemon
+.kotlin/
+
+# AlwaysUpToDate
+/.work/
+
+### Paperweight
 run/
-javadoc/
+/test-plugin.settings.gradle.kts
 
-# we use maven!
-build.xml
+.checkstyle/
 
-# Maven
-log/
-target/
-dependency-reduced-pom.xml
+/*-api/
+!/thunderbolt-api/
+/thunderbolt-api/build.gradle.kts
 
-# various other potential build files
-bin/
-dist/
-manifest.mf
+/*-server/
+!/thunderbolt-server/
+/thunderbolt-server/src/minecraft/
+/thunderbolt-server/build.gradle.kts
 
-# Mac
-.DS_Store/
-.DS_Store
-
-# vim
-.*.sw[a-p]
-
-# Linux temp files
-*~
-
-# Paperweight
-libs/
-build-data/
-*-API
-*-MojangAPI
-*-Server
-paper-api-generator
-compare.txt
-*.patch
-!patches/**/*
+/*-checkstyle/
+!/thunderbolt-checkstyle/
+/thunderbolt-checkstyle/build.gradle.kts

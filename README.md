@@ -2,7 +2,7 @@
 
 # Thunderbolt
 
-### A Server platform with features too experimental to implement into Plazma
+### A Server platform with features too experimental to implement into [Plazma](https://github.com/PlazmaMC/Plazma)
 
 [![Discord](https://img.shields.io/discord/1083716853928558652?style=for-the-badge&logo=discord&logoColor=ffffff&label=DISCORD&color=5865F2)](https://discord.gg/MmfC52K8A8)
 [![License](https://img.shields.io/github/license/PlazmaMC/Thunderbolt?style=for-the-badge&logo=github&logoColor=ffffff)](LICENSE.md)
@@ -49,23 +49,10 @@
 ## 💬 About Thunderbolt...
 
 - Thunderbolt is a sub-project to test patches that are still too experimental to add to the Plazma.
-- It is divided into several Flavor, and you can download the Flavor you want and experiment with it yourself.
 
 ## ❌ Thunderbolt's Restrictions
 
 - Only the most up-to-date version available from Plazma is always supported (whether it's a stable version or not)
-- Each Flavor is not guaranteed stability and can be deleted suddenly.
-
-## 🎨 Flavors
-
-- [Vanilla (Base Flavor)](https://github.com/PlazmaMC/Thunderbolt/releases/tag/release/base)
-  - Implemented [Noisium](https://modrinth.com/mod/noisium)
-- [feat/remove-timings](https://github.com/PlazmaMC/Thunderbolt/releases/tag/release/feat/remove-timings)
-  - All features from base
-  - Remove all timings related implementations except API access (Exception occurs when accessing API)
-- [feat/sector-file](https://github.com/PlazmaMC/Thunderbolt/releases/tag/release/feat/sector-file)
-  - All features from base
-  - Implements Paper's new [Sector File](https://github.com/PaperMC/Paper/pull/10231)
 
 ## ⚖️ License
 

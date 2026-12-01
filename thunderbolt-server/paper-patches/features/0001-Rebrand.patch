@@ -1,0 +1,165 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alpha <dev@alpha93.kr>
+Date: Tue, 1 Dec 2026 12:09:41 +0900
+Subject: [PATCH] Rebrand
+
+Signed-off-by: Alpha <dev@alpha93.kr>
+
+diff --git a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
+index 44cc0bdd4e994f1a9e8b12690922c0267a6bd7e9..3d4eca1be89a3c28ff45e28d2adda164210aab38 100644
+--- a/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
++++ b/src/main/java/com/destroystokyo/paper/console/PaperConsole.java
+@@ -27,7 +27,7 @@ public final class PaperConsole extends SimpleTerminalConsole {
+     @Override
+     protected LineReader buildReader(LineReaderBuilder builder) {
+         builder
+-                .appName("Plazma") // Plazma - Rebrand
++                .appName("Thunderbolt") // Plazma - Rebrand // Thunderbolt - Rebrand
+                 .variable(LineReader.HISTORY_FILE, PaperCacheDir.moveFromServerRootAndGet(".console_history", "console_history"))
+                 .completer(new ConsoleCommandCompleter(this.server))
+                 .option(LineReader.Option.COMPLETE_IN_WORD, true);
+diff --git a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
+index d1348ee5a53e92c540b43f4d591233dac661ee00..5e5df1859a1c2db6593bba75e57ec52784b485a0 100644
+--- a/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
++++ b/src/main/java/io/papermc/paper/ServerBuildInfoImpl.java
+@@ -30,14 +30,15 @@ public record ServerBuildInfoImpl(
+     private static final String ATTRIBUTE_GIT_BRANCH = "Git-Branch";
+     private static final String ATTRIBUTE_GIT_COMMIT = "Git-Commit";
+ 
+-    private static final String BRAND_PLAZMA_NAME = "Plazma"; // Plazma - Rebrand
++    private static final String BRAND_THUNDERBOLT_NAME = "Thunderbolt"; // Thunderbolt - Rebrand
+ 
+     private static final String BUILD_DEV = "DEV";
+ 
+     // Plazma start - Rebrand
+     private static final java.util.Set<Key> COMPATIBLE_BRANDS = java.util.Set.of(
+         BRAND_PAPER_ID,
+-        BRAND_PURPUR_ID
++        BRAND_PURPUR_ID,
++        BRAND_PLAZMA_ID
+     );
+     // Plazma end - Rebrand
+ 
+@@ -49,9 +50,9 @@ public record ServerBuildInfoImpl(
+         this(
+             getManifestAttribute(manifest, ATTRIBUTE_BRAND_ID)
+                 .map(Key::key)
+-                .orElse(BRAND_PLAZMA_ID), // Plazma - Rebrand
++                .orElse(BRAND_THUNDERBOLT_ID), // Plazma - Rebrand // Thunderbolt - Rebrand
+             getManifestAttribute(manifest, ATTRIBUTE_BRAND_NAME)
+-                .orElse(BRAND_PLAZMA_NAME), // Plazma - Rebrand
++                .orElse(BRAND_THUNDERBOLT_NAME), // Plazma - Rebrand // Thunderbolt - Rebrand
+             SharedConstants.getCurrentVersion().id(),
+             SharedConstants.getCurrentVersion().name(),
+             getManifestAttribute(manifest, ATTRIBUTE_BUILD_NUMBER)
+diff --git a/src/main/java/io/papermc/paper/configuration/Configurations.java b/src/main/java/io/papermc/paper/configuration/Configurations.java
+index 61f0dc4979e140c8116f2713722452fd20ce5108..663e4c660ec03473f807eb56e502f5dc0605fcab 100644
+--- a/src/main/java/io/papermc/paper/configuration/Configurations.java
++++ b/src/main/java/io/papermc/paper/configuration/Configurations.java
+@@ -117,7 +117,7 @@ public abstract class Configurations<G, W> {
+             loader.save(node);
+         } catch (ConfigurateException ex) {
+             if (ex.getCause() instanceof AccessDeniedException) {
+-                LOGGER.warn("Could not save {}: Plazma could not persist the full set of configuration settings in the configuration file. Any setting missing from the configuration file will be set with its default value in memory. Admins should make sure to review the configuration documentation at https://docs.papermc.io/paper/configuration for more details.", filename, ex); // Plazma - Rebrand
++                LOGGER.warn("Could not save {}: Thunderbolt could not persist the full set of configuration settings in the configuration file. Any setting missing from the configuration file will be set with its default value in memory. Admins should make sure to review the configuration documentation at https://docs.papermc.io/paper/configuration for more details.", filename, ex); // Plazma - Rebrand // Thunderbolt - Rebrand
+             } else throw ex;
+         }
+     }
+diff --git a/src/main/java/org/bukkit/craftbukkit/CraftServer.java b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
+index 2581e32505560e9ed219e3cb49d31e7f4abc60ab..c173342616c9b427b009e933570eb95077a576fa 100644
+--- a/src/main/java/org/bukkit/craftbukkit/CraftServer.java
++++ b/src/main/java/org/bukkit/craftbukkit/CraftServer.java
+@@ -537,7 +537,7 @@ public final class CraftServer implements Server {
+             this.getLogger().warning("Loading plugins in enum compatibility mode. This will affect plugin performance. Use only as a transition period or when absolutely necessary.");
+         } else if (System.getProperty("RemoveEnumBanner") == null) {
+             // TODO 2024-06-16: Remove in newer version
+-            this.getLogger().info("*** This version of Plazma contains changes to some enums. If you notice that plugins no longer work after updating, please report this to the developers of those plugins first. ***"); // Plazma - Rebrand
++            this.getLogger().info("*** This version of Thunderbolt contains changes to some enums. If you notice that plugins no longer work after updating, please report this to the developers of those plugins first. ***"); // Plazma - Rebrand // Thunderbolt - Rebrand
+             this.getLogger().info("*** If you cannot update those plugins, you can try setting `settings.compatibility.enum-compatibility-mode` to `true` in `bukkit.yml`. ***");
+         }
+     }
+diff --git a/src/main/java/org/bukkit/craftbukkit/Main.java b/src/main/java/org/bukkit/craftbukkit/Main.java
+index 77cf60ce21e1eaad03748e950068c5748fc3f5df..46e212fb6f5cbc153b4d2336bd1825d31039a4be 100644
+--- a/src/main/java/org/bukkit/craftbukkit/Main.java
++++ b/src/main/java/org/bukkit/craftbukkit/Main.java
+@@ -106,7 +106,7 @@ public class Main {
+ 
+                 this.accepts("noconsole", "Disables the console");
+ 
+-                this.acceptsAll(asList("v", "version"), "Show the Plazma Version"); // Plazma - Rebrand
++                this.acceptsAll(asList("v", "version"), "Show the Thunderbolt Version"); // Plazma - Rebrand // Thunderbolt - Rebrand
+ 
+                 this.accepts("demo", "Demo mode");
+ 
+diff --git a/src/main/java/org/bukkit/craftbukkit/scheduler/CraftScheduler.java b/src/main/java/org/bukkit/craftbukkit/scheduler/CraftScheduler.java
+index 6ef84f5b4da82353d993b82d70a14e89e0cb1ca0..5f28276b1fc8168aba4ecd655ab51fe7104c5325 100644
+--- a/src/main/java/org/bukkit/craftbukkit/scheduler/CraftScheduler.java
++++ b/src/main/java/org/bukkit/craftbukkit/scheduler/CraftScheduler.java
+@@ -491,7 +491,7 @@ public class CraftScheduler implements BukkitScheduler {
+                 this.parsePending();
+             } else {
+                 // this.debugTail = this.debugTail.setNext(new CraftAsyncDebugger(this.currentTick + CraftScheduler.RECENT_TICKS, task.getOwner(), task.getTaskClass())); // Paper
+-                task.getOwner().getLogger().log(Level.SEVERE, "Unexpected Async Task in the Sync Scheduler. Report this to Plazma"); // Paper // Purpur - Rebrand // Plazma - Rebrand
++                task.getOwner().getLogger().log(Level.SEVERE, "Unexpected Async Task in the Sync Scheduler. Report this to Thunderbolt"); // Paper // Purpur - Rebrand // Plazma - Rebrand // Thunderbolt - Rebrand
+                 // We don't need to parse pending
+                 // (async tasks must live with race-conditions if they attempt to cancel between these few lines of code)
+             }
+diff --git a/src/main/java/org/bukkit/craftbukkit/util/Versioning.java b/src/main/java/org/bukkit/craftbukkit/util/Versioning.java
+index dcdba16b30befb89f77bcf85f4a2d9268b15ab1c..c2d451f42cc5101fdf848106aeb8366f0f5c1dd0 100644
+--- a/src/main/java/org/bukkit/craftbukkit/util/Versioning.java
++++ b/src/main/java/org/bukkit/craftbukkit/util/Versioning.java
+@@ -33,7 +33,7 @@ public final class Versioning {
+             bukkitVersion = jsonObject.get("version").getAsString();
+             apiVersion = jsonObject.get("currentApiVersion").getAsString();
+         } catch (final IOException ex) {
+-            Logger.getLogger(Versioning.class.getName()).log(Level.SEVERE, "Could not get Plazma version!", ex); // Plazma - Rebrand
++            Logger.getLogger(Versioning.class.getName()).log(Level.SEVERE, "Could not get Thunderbolt version!", ex); // Plazma - Rebrand // Thunderbolt - Rebrand
+         }
+         BUKKIT_VERSION = bukkitVersion;
+         if (apiVersion == null) {
+diff --git a/src/main/java/org/spigotmc/WatchdogThread.java b/src/main/java/org/spigotmc/WatchdogThread.java
+index b06c9ef991b8030102106f2814e483c3d4e6b0f3..6ca30811e03e80f76f9c5565118e71330f182ef1 100644
+--- a/src/main/java/org/spigotmc/WatchdogThread.java
++++ b/src/main/java/org/spigotmc/WatchdogThread.java
+@@ -75,14 +75,14 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
+                 this.lastEarlyWarning = currentTime;
+                 if (isLongTimeout) {
+                     logger.log(Level.SEVERE, "------------------------------");
+-                    logger.log(Level.SEVERE, "The server has stopped responding! This is (probably) not a Plazma bug."); // Paper // Purpur - Rebrand // Plazma - Rebrand
++                    logger.log(Level.SEVERE, "The server has stopped responding! This is (probably) not a Thunderbolt bug."); // Paper // Purpur - Rebrand // Plazma - Rebrand // Thunderbolt - Rebrand
+                     logger.log(Level.SEVERE, "If you see a plugin in the Server thread dump below, then please report it to that author");
+                     logger.log(Level.SEVERE, "\t *Especially* if it looks like HTTP or MySQL operations are occurring");
+                     logger.log(Level.SEVERE, "If you see a world save or edit, then it means you did far more than your server can handle at once");
+                     logger.log(Level.SEVERE, "\t If this is the case, consider increasing timeout-time in spigot.yml but note that this will replace the crash with LARGE lag spikes");
+-                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Plazma bug, please report this to https://github.com/PlazmaMC/Plazma/issues"); // Purpur - Rebrand // Plazma - Rebrand
++                    logger.log(Level.SEVERE, "If you are unsure or still think this is a Thunderbolt bug, please report this to https://github.com/PlazmaMC/Thunderbolt/issues"); // Purpur - Rebrand // Plazma - Rebrand // Thunderbolt - Rebrand
+                     logger.log(Level.SEVERE, "Be sure to include ALL relevant console errors and Minecraft crash reports");
+-                    logger.log(Level.SEVERE, "Plazma version: " + Bukkit.getServer().getVersion()); // Purpur - Rebrand // Plazma - Rebrand
++                    logger.log(Level.SEVERE, "Thunderbolt version: " + Bukkit.getServer().getVersion()); // Purpur - Rebrand // Plazma - Rebrand // Thunderbolt - Rebrand
+ 
+                     if (net.minecraft.world.level.Level.lastPhysicsProblem != null) {
+                         logger.log(Level.SEVERE, "------------------------------");
+@@ -102,12 +102,12 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
+                     }
+                     // Paper end
+                 } else {
+-                    logger.log(Level.SEVERE, "--- DO NOT REPORT THIS TO PLAZMA - THIS IS NOT A BUG OR A CRASH  - " + Bukkit.getServer().getVersion() + " ---"); // Purpur - Rebrand // Plazma - Rebrand
++                    logger.log(Level.SEVERE, "--- DO NOT REPORT THIS TO THUNDERBOLT - THIS IS NOT A BUG OR A CRASH  - " + Bukkit.getServer().getVersion() + " ---"); // Purpur - Rebrand // Plazma - Rebrand // Thunderbolt - Rebrand
+                     logger.log(Level.SEVERE, "The server has not responded for " + (currentTime - lastTick) / 1000 + " seconds! Creating thread dump");
+                 }
+                 // Paper end - Different message for short timeout
+                 logger.log(Level.SEVERE, "------------------------------");
+-                logger.log(Level.SEVERE, "Server thread dump (Look for plugins here before reporting to Plazma!):"); // Paper // Purpur - Rebrand // Plazma - Rebrand
++                logger.log(Level.SEVERE, "Server thread dump (Look for plugins here before reporting to Thunderbolt!):"); // Paper // Purpur - Rebrand // Plazma - Rebrand // Thunderbolt - Rebrand
+                 FeatureHooks.dumpAllChunkLoadInfo(MinecraftServer.getServer(), isLongTimeout); // Paper - log detailed tick information
+                 WatchdogThread.dumpThread(ManagementFactory.getThreadMXBean().getThreadInfo(MinecraftServer.getServer().getRunningThread().threadId(), Integer.MAX_VALUE), logger);
+                 logger.log(Level.SEVERE, "------------------------------");
+@@ -120,7 +120,7 @@ public class WatchdogThread extends ca.spottedleaf.moonrise.common.util.TickThre
+                         WatchdogThread.dumpThread(thread, logger);
+                     }
+                 } else {
+-                    logger.log(Level.SEVERE, "--- DO NOT REPORT THIS TO PLAZMA - THIS IS NOT A BUG OR A CRASH ---"); // Purpur - Rebrand // Plazma - Rebrand
++                    logger.log(Level.SEVERE, "--- DO NOT REPORT THIS TO THUNDERBOLT - THIS IS NOT A BUG OR A CRASH ---"); // Purpur - Rebrand // Plazma - Rebrand // Thunderbolt - Rebrand
+                 }
+ 
+                 logger.log(Level.SEVERE, "------------------------------");

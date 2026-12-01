@@ -1,0 +1,25 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Alpha <dev@alpha93.kr>
+Date: Tue, 1 Dec 2026 12:09:36 +0900
+Subject: [PATCH] Rebrand
+
+Signed-off-by: Alpha <dev@alpha93.kr>
+
+diff --git a/src/main/java/io/papermc/paper/ServerBuildInfo.java b/src/main/java/io/papermc/paper/ServerBuildInfo.java
+index a15863644c3dddf954951549ef07c8b178ccb4ee..f1da6dd2afb6265db0f75354d4cc9c5630e92f6a 100644
+--- a/src/main/java/io/papermc/paper/ServerBuildInfo.java
++++ b/src/main/java/io/papermc/paper/ServerBuildInfo.java
+@@ -32,6 +32,13 @@ public interface ServerBuildInfo {
+     Key BRAND_PLAZMA_ID = Key.key("plazmamc", "plazma");
+     // Plazma end - Rebrand
+ 
++    // Thunderbolt start - Rebrand
++    /**
++     * The brand id for Thunderbolt.
++     */
++    Key BRAND_THUNDERBOLT_ID = Key.key("plazmamc", "thunderbolt");
++    // Thunderbolt end - Rebrand
++
+     /**
+      * Gets the {@code ServerBuildInfo}.
+      *

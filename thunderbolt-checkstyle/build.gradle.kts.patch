@@ -1,0 +1,19 @@
+--- a/plazma-checkstyle/build.gradle.kts
++++ b/plazma-checkstyle/build.gradle.kts
+@@ -6,6 +_,7 @@
+ val testData = sourceSets.create("testData")
+ 
+ val paperCheckstyle = setup(rootProject.layout.projectDirectory.dir("paper-checkstyle")) // Plazma - Rebrand
++setupFork(rootProject.layout.projectDirectory.dir("plazma-checkstyle")) // Thunderbolt - Rebrand
+ testData.registerUpstreamSources(paperCheckstyle) // Plazma - Rebrand
+ 
+ dependencies {
+@@ -19,7 +_,7 @@
+     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
+     testData.implementationConfigurationName("org.jspecify:jspecify:1.0.0")
+ 
+-    checkstyle(project(":plazma-checkstyle")) // Plazma - Rebrand
++    checkstyle(project(":thunderbolt-checkstyle")) // Plazma - Rebrand // Thunderbolt - Rebrand
+ }
+ 
+ tasks {
