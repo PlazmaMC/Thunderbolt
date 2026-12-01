@@ -8,10 +8,10 @@
  configurePaperweight(paperApi) // Plazma - Rebrand
  
  java {
-@@ -73,7 +_,7 @@
+@@ -70,7 +_,7 @@
+     testRuntimeOnly(libs.test.junit.platform.launcher)
      // Plazma end - use version catalog
  
-     // checkstyle
 -    checkstyle(project(":plazma-checkstyle")) // Plazma - Rebrand
 +    checkstyle(project(":thunderbolt-checkstyle")) // Plazma - Rebrand // Thunderbolt - Rebrand
  }

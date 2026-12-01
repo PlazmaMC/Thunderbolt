@@ -40,10 +40,10 @@
  dependencies {
 -    implementation(project(":plazma-api")) // Plazma - Rebrand
 +    implementation(project(":thunderbolt-api")) // Plazma - Rebrand // Thunderbolt - Rebrand
+ 
      // Plazma start - use version catalog
      implementation(platform(libs.leafpile))
-     implementation(libs.bundles.leafpile)
-@@ -157,7 +_,7 @@
+@@ -156,7 +_,7 @@
      implementation(libs.spark)
      // Plazma end - use version catalog
  
@@ -52,7 +52,7 @@
  }
  
  tasks.jar {
-@@ -172,14 +_,14 @@
+@@ -171,14 +_,14 @@
          val gitBranch = git.exec(providers, "rev-parse", "--abbrev-ref", "HEAD").get().trim()
          attributes(
              "Main-Class" to "org.bukkit.craftbukkit.Main",
