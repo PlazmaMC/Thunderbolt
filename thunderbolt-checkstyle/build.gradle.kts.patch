@@ -8,9 +8,9 @@
  testData.registerUpstreamSources(paperCheckstyle) // Plazma - Rebrand
  
  dependencies {
-@@ -19,7 +_,7 @@
-     testRuntimeOnly("org.junit.platform:junit-platform-launcher")
-     testData.implementationConfigurationName("org.jspecify:jspecify:1.0.0")
+@@ -21,7 +_,7 @@
+     testData.implementationConfigurationName(libs.annotations.jspecify)
+     // Plazma end - Use version catalog
  
 -    checkstyle(project(":plazma-checkstyle")) // Plazma - Rebrand
 +    checkstyle(project(":thunderbolt-checkstyle")) // Plazma - Rebrand // Thunderbolt - Rebrand
